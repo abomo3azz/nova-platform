@@ -1,10 +1,12 @@
 import { importStudents } from "./import.execute.js";
-import { readExcel } from "./excel.reader.js";
+import { readExcel } from "./engine/excel.reader.js";
 import fs from "node:fs/promises";
 import type {
   Request,
   Response,
 } from "express";
+import { studentPlugin } from "./students/student.plugin.js";
+
 
 import { importService } from "./import.service.js";
 
@@ -22,10 +24,12 @@ export const importController = {
       });
     }
 
+
     const preview =
-      importService.preview(
-        file.path,
-      );
+  importService.preview(
+    file.path,
+    studentPlugin,
+  );
 
     return res.json({
       success: true,
@@ -49,9 +53,10 @@ async executeImport(
     }
     
     const preview =
-      importService.preview(
-        file.path,
-      );
+  importService.preview(
+    file.path,
+    studentPlugin,
+  );
 
     if (preview.errors.length > 0) {
       return res.status(400).json({

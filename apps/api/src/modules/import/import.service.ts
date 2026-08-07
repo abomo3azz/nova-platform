@@ -1,34 +1,21 @@
-import { readExcel } from "./excel.reader.js";
-import { mapHeaders } from "./header-mapper.js";
-import { mapRows } from "./row-mapper.js";
-import { validateStudents } from "./student-validator.js";
+import { analyzeImport } from "./engine/import.engine.js";
+import type { ImportPlugin } from "./engine/import-plugin.js";
 
 export const importService = {
-  preview(filePath: string) {
-    const preview = readExcel(filePath);
-
-    const mapping = mapHeaders(
-      preview.headers,
-    );
-
-    const mappedRows =
-      mapRows(
-        preview.rows,
-        mapping,
-      );
+  preview(
+    filePath: string,
+    plugin: ImportPlugin,
+  ) {
+    const result =
+      analyzeImport(filePath);
 
     const errors =
-      validateStudents(
-        mappedRows,
+      plugin.validate(
+        result.mappedRows,
       );
 
     return {
-      ...preview,
-
-      mapping,
-
-      mappedRows,
-
+      ...result,
       errors,
     };
   },

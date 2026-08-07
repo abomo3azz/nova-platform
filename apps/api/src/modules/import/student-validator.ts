@@ -1,4 +1,4 @@
-import type { ImportRow } from "./import.types.js";
+import type { ImportRow } from "./engine/import.types.js";
 
 export interface ValidationError {
   row: number;
@@ -6,9 +6,12 @@ export interface ValidationError {
   message: string;
 }
 
-export function validateStudents(
-  rows: ImportRow[],
-) {
+import type {
+  Validator,
+} from "./engine/validator.js";
+
+export const validateStudents: Validator<ImportRow> =
+(rows) => {
   const errors: ValidationError[] = [];
 
   const ids = new Set<string>();
@@ -83,5 +86,5 @@ export function validateStudents(
     }
   });
 
-  return errors;
-}
+return errors;
+};

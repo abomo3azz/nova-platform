@@ -1,4 +1,4 @@
-import type { ImportRow } from "./import.types.js";
+import type { ImportRow } from "./engine/import.types.js";
 
 export function mapRows(
   rows: ImportRow[],

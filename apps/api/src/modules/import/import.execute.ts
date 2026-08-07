@@ -1,12 +1,14 @@
 import { prisma } from "../../lib/prisma.js";
-import type { ImportRow } from "./import.types.js";
+import type { ImportRow } from "./engine/import.types.js";
+import type {
+  Importer,
+} from "./engine/importer.js";
 
-export async function importStudents(
-  rows: ImportRow[],
-  organizationId: string,
-)
-
-{
+export const importStudents: Importer<ImportRow> =
+async (
+  rows,
+  organizationId,
+) => {
   let imported = 0;
   let skipped = 0;
 
@@ -67,8 +69,8 @@ export async function importStudents(
     imported++;
   }
 
-  return {
-    imported,
-    skipped,
-  };
-}
+return {
+  imported,
+  skipped,
+};
+};
