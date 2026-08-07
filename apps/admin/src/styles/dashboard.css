@@ -1,0 +1,82 @@
+/* ===========================
+   Dashboard Layout
+=========================== */
+
+.dashboard-stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.quick-actions-grid{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:16px;
+}
+
+.dashboard-bottom{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:24px;
+    margin-top:28px;
+}
+
+/* ===========================
+   Laptop
+=========================== */
+
+@media (max-width:1400px){
+
+    .dashboard-stats{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .quick-actions-grid{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+}
+
+/* ===========================
+   Tablet
+=========================== */
+
+@media (max-width:992px){
+
+    .dashboard-bottom{
+        grid-template-columns:1fr;
+    }
+
+    .quick-actions-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+/* ===========================
+   Mobile
+=========================== */
+
+@media (max-width:768px){
+
+    .dashboard-stats{
+        grid-template-columns:1fr;
+    }
+
+    .quick-actions-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+/* ===========================
+   Small Mobile
+=========================== */
+
+@media (max-width:480px){
+
+    .quick-actions-grid{
+        grid-template-columns:1fr;
+    }
+
+}
