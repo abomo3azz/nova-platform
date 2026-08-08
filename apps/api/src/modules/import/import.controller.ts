@@ -6,7 +6,7 @@ import type {
   Response,
 } from "express";
 import { studentPlugin } from "./students/student.plugin.js";
-
+import { getPlugin } from "./engine/plugin-registry.js";
 
 import { importService } from "./import.service.js";
 
@@ -25,11 +25,25 @@ export const importController = {
     }
 
 
-    const preview =
-  importService.preview(
+const entity = String(
+  req.params.entity ?? "",
+);
+
+const plugin =
+    getPlugin(entity);
+
+    if (!plugin) {
+  return res.status(404).json({
+    success: false,
+    message: `Unknown import entity: ${entity}`,
+  });
+}
+
+const preview =
+    importService.preview(
     file.path,
-    studentPlugin,
-  );
+    plugin,
+)
 
     return res.json({
       success: true,

@@ -12,7 +12,8 @@ import { studentRouter } from "./modules/students/student.routes.js";
 import { classroomRouter } from "./modules/classrooms/classroom.routes.js";
 import { aiRouter } from "./modules/ai/ai.routes.js";
 import importRoutes from "./modules/import/import.routes.js";
-
+import teacherRoutes
+from "./modules/teachers/teacher.routes.js";
 
 const app = express();
 
@@ -20,7 +21,10 @@ const PORT = 4000;
 
 app.use(cors());
 app.use(express.json());
-
+app.use(
+  "/api/teachers",
+  teacherRoutes,
+);
 app.get("/api/v1/health", (_, res) => {
   res.json({
     ok: true,

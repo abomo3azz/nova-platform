@@ -6,7 +6,7 @@ import { OrganizationsPage } from "../features/organizations/pages/Organizations
 import { GradesPage } from "@/features/grades/pages/GradesPage";
 import { AIBrainPage } from "../features/ai-brain/pages/AIBrainPage";
 import ImportCenterPage from "../features/import/pages/ImportCenterPage";
-
+import TeachersPage from "@/features/teachers/pages/TeachersPage";
 
 
 export const router = createBrowserRouter([
@@ -26,6 +26,11 @@ export const router = createBrowserRouter([
 {
   path: "students",
   element: <StudentsPage />,
+},
+
+{
+  path: "/teachers",
+  element: <TeachersPage />,
 },
 
 {

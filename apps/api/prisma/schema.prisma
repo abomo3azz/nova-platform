@@ -8,93 +8,74 @@ datasource db {
 }
 
 model Organization {
-  id     String @id @default(uuid())
-  nameAr String
-  nameEn String
-  slug   String @unique
-
-  type   OrganizationType
-  status OrganizationStatus @default(TRIAL)
-
+  id             String             @id @default(uuid())
+  nameAr         String
+  nameEn         String
+  slug           String             @unique
+  type           OrganizationType
+  status         OrganizationStatus @default(TRIAL)
   logoUrl        String?
   primaryColor   String?
   secondaryColor String?
-
-  locale   String @default("ar-AE")
-  timezone String @default("Asia/Dubai")
-
-  users         User[]
-  academicYears AcademicYear[]
-  grades        Grade[]
-
-  createdAt DateTime    @default(now())
-  updatedAt DateTime    @updatedAt
-  Classroom Classroom[]
-  Student   Student[]
+  locale         String             @default("ar-AE")
+  timezone       String             @default("Asia/Dubai")
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+  academicYears  AcademicYear[]
+  Classroom      Classroom[]
+  grades         Grade[]
+  Student        Student[]
+  teachers       Teacher[]
+  users          User[]
 }
 
 model AcademicYear {
-  id String @id @default(uuid())
-
+  id             String       @id @default(uuid())
   organizationId String
+  name           String
+  startDate      DateTime
+  endDate        DateTime
+  isCurrent      Boolean      @default(false)
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
   organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-
-  name      String
-  startDate DateTime
-  endDate   DateTime
-
-  isCurrent Boolean @default(false)
-
-  grades     Grade[]
-  classrooms Classroom[]
-  Student    Student[]
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  classrooms     Classroom[]
+  grades         Grade[]
+  Student        Student[]
 
   @@index([organizationId])
 }
 
 model Grade {
-  id String @id @default(uuid())
-
+  id             String       @id @default(uuid())
   organizationId String
-  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-
   academicYearId String
+  name           String
+  order          Int
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  classrooms     Classroom[]
   academicYear   AcademicYear @relation(fields: [academicYearId], references: [id], onDelete: Cascade)
-
-  name       String
-  order      Int
-  classrooms Classroom[]
-
-  students  Student[]
-  createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  students       Student[]
 
   @@index([organizationId])
   @@index([academicYearId])
 }
 
 model Classroom {
-  id String @id @default(uuid())
-
+  id             String       @id @default(uuid())
   organizationId String
-  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-
   academicYearId String
+  gradeId        String
+  name           String
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  order          Int
   academicYear   AcademicYear @relation(fields: [academicYearId], references: [id], onDelete: Cascade)
-
-  gradeId String
-  grade   Grade  @relation(fields: [gradeId], references: [id], onDelete: Cascade)
-
-  name  String
-  order Int
-
-  students Student[]
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  grade          Grade        @relation(fields: [gradeId], references: [id], onDelete: Cascade)
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  students       Student[]
 
   @@index([organizationId])
   @@index([academicYearId])
@@ -102,44 +83,28 @@ model Classroom {
 }
 
 model Student {
-  id String @id @default(uuid())
-
+  id             String       @id @default(uuid())
   organizationId String
-  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-
   academicYearId String
+  gradeId        String
+  classroomId    String
+  studentCode    String       @unique
+  fullName       String
+  gender         String?
+  dateOfBirth    DateTime?
+  fatherName     String?
+  motherName     String?
+  parentName     String?
+  fatherPhone    String?
+  email          String?
+  address        String?
+  status         String       @default("ACTIVE")
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
   academicYear   AcademicYear @relation(fields: [academicYearId], references: [id], onDelete: Cascade)
-
-  gradeId String
-  grade   Grade  @relation(fields: [gradeId], references: [id], onDelete: Cascade)
-
-  classroomId String
-  classroom   Classroom @relation(fields: [classroomId], references: [id], onDelete: Cascade)
-
-  studentCode String @unique
-
-  fullName String
-
-  gender String?
-
-  dateOfBirth DateTime?
-
-  fatherName String?
-
-  motherName String?
-
-  parentName String?
-
-  fatherPhone String?
-
-  email String?
-
-  address String?
-
-  status String @default("ACTIVE")
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  classroom      Classroom    @relation(fields: [classroomId], references: [id], onDelete: Cascade)
+  grade          Grade        @relation(fields: [gradeId], references: [id], onDelete: Cascade)
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
 
   @@index([organizationId])
   @@index([academicYearId])
@@ -147,26 +112,57 @@ model Student {
   @@index([classroomId])
 }
 
-model User {
-  id String @id @default(uuid())
-
+model Teacher {
+  id             String       @id @default(uuid())
   organizationId String
+  teacherCode    String       @unique
+  fullName       String
+  gender         String?
+  dateOfBirth    DateTime?
+  phone          String?
+  email          String?
+  address        String?
+  specialization String?
+  qualification  String?
+  status         String       @default("ACTIVE")
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
   organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
 
-  name String
+  @@index([organizationId])
+}
 
-  email String @unique
+model User {
+  id             String       @id @default(uuid())
+  organizationId String
+  name           String
+  email          String       @unique
+  password       String
+  role           UserRole     @default(STAFF)
+  status         UserStatus   @default(ACTIVE)
+  lastLogin      DateTime?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+}
 
-  password String
+model AIConversation {
+  id             String      @id @default(cuid())
+  organizationId String
+  title          String?
+  createdBy      String?
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+  messages       AIMessage[]
+}
 
-  role UserRole @default(STAFF)
-
-  status UserStatus @default(ACTIVE)
-
-  lastLogin DateTime?
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+model AIMessage {
+  id             String         @id @default(cuid())
+  conversationId String
+  role           String
+  content        String
+  createdAt      DateTime       @default(now())
+  conversation   AIConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
 }
 
 enum UserRole {
@@ -194,35 +190,4 @@ enum OrganizationStatus {
   ACTIVE
   SUSPENDED
   ARCHIVED
-}
-
-
-model AIConversation {
-  id             String      @id @default(cuid())
-
-  organizationId String
-
-  title          String?
-
-  createdBy      String?
-
-  createdAt      DateTime    @default(now())
-
-  updatedAt      DateTime    @updatedAt
-
-  messages        AIMessage[]
-}
-
-model AIMessage {
-  id              String          @id @default(cuid())
-
-  conversationId  String
-
-  role            String
-
-  content         String          @db.Text
-
-  createdAt       DateTime        @default(now())
-
-  conversation    AIConversation  @relation(fields: [conversationId], references: [id], onDelete: Cascade)
 }

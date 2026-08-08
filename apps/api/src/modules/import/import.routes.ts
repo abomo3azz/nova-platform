@@ -18,7 +18,7 @@ router.post(
 
 
 router.post(
-  "/students",
+  "/:entity",
   upload.single("file"),
   importController.executeImport,
 );
